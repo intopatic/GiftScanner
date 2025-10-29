@@ -1,0 +1,48 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DB_URL")
+}
+
+generator client {
+  provider  = "prisma-client-py"
+  interface = "asyncio"
+}
+
+model TelegramSession {
+  phone_number String @id
+  api_id       BigInt
+  api_hash     String
+  path         String
+
+  chats_scan    ChatScanInfo[]
+  profiles_scan ProfileScanInfo[]
+}
+
+model ChatScanInfo {
+  id                   Int       @id @default(autoincrement())
+  session_phone_number String
+  chat_id              BigInt
+  chat_title           String
+  chat_username        String?
+  date                 DateTime  @default(now())
+  ended_at             DateTime?
+  is_ended             Boolean   @default(false)
+
+  profiles_scan ProfileScanInfo[]
+  session       TelegramSession   @relation(fields: [session_phone_number], references: [phone_number])
+}
+
+model ProfileScanInfo {
+  id                   Int      @id @default(autoincrement())
+  session_phone_number String
+  user_id              BigInt
+  user_fullname        String
+  user_username        String?
+  total_price          Int      @default(0)
+  limit_satisfied      Boolean  @default(false)
+  date                 DateTime @default(now())
+  chat_scan_id         Int?
+
+  chat_scan ChatScanInfo?   @relation(fields: [chat_scan_id], references: [id])
+  session   TelegramSession @relation(fields: [session_phone_number], references: [phone_number])
+}

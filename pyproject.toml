@@ -1,0 +1,24 @@
+[project]
+name = "giftscanner"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "intopatic", email = "intopatic@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aiogram>=3.22.0",
+    "aiogram-dialog>=2.4.0",
+    "currencyapinet>=1.0.4",
+    "dinero>=0.4.0",
+    "dishka>=1.7.2",
+    "kurigram>=2.2.13",
+    "prisma>=0.15.0",
+    "pydantic-settings>=2.11.0",
+    "tgcrypto>=1.2.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"
